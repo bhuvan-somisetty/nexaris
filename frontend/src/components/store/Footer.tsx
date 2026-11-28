@@ -40,7 +40,7 @@ const COLUMNS = [
 export function Footer() {
   return (
     <footer className="store mt-auto text-white">
-      <a href="#top" className="block bg-[#37475a] py-3.5 text-center text-sm hover:bg-[#485769]">
+      <a href="#top" className="block bg-[#5c1729] py-3.5 text-center text-sm hover:bg-[#6e1d32]">
         Back to top
       </a>
       <div className="bg-nav2">

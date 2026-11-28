@@ -7,7 +7,7 @@ export function Stars({ value, size = 14 }: { value: number; size?: number }) {
         const fill = Math.max(0, Math.min(1, value - i + 1));
         return (
           <span key={i} className="relative inline-block" style={{ width: size, height: size }}>
-            <Star className="absolute inset-0 text-gray-300" style={{ width: size, height: size }} strokeWidth={1.5} />
+            <Star className="absolute inset-0 text-[#d9cbb8]" style={{ width: size, height: size }} strokeWidth={1.5} />
             <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
               <Star className="fill-star text-star" style={{ width: size, height: size }} strokeWidth={1.5} />
             </span>

@@ -17,38 +17,42 @@ const cover = (group: string, n = 0) => (pools.groups as Record<string, string[]
 const SLIDES: HeroSlide[] = [
   {
     eyebrow: 'Electronics sale',
-    title: 'Up to 40% off phones, laptops & audio',
+    title: 'The tech edit, up to 40% off',
     subtitle: 'Top brands, no-cost EMI and free next-day delivery on thousands of gadgets.',
     cta: 'Shop electronics',
     href: '/products?category=electronics&sort=discount',
-    background: 'linear-gradient(115deg, #0d3b52 0%, #17627d 55%, #2a8aa5 100%)',
+    tone: 'dark',
+    background: 'radial-gradient(70% 120% at 82% 28%, rgba(255,73,61,0.42) 0%, rgba(255,73,61,0) 62%), radial-gradient(60% 90% at 8% 100%, rgba(140,36,56,0.55) 0%, rgba(140,36,56,0) 60%), linear-gradient(135deg, #1a050b 0%, #430d1c 100%)',
     images: [cover('phone'), cover('laptop', 1), cover('headphones')],
   },
   {
     eyebrow: 'The fashion edit',
-    title: 'New-season styles from ₹199',
+    title: 'New season, effortless style',
     subtitle: 'Dresses, kurtis, sneakers and bags picked for every occasion.',
     cta: 'Explore fashion',
     href: '/products?category=fashion',
-    background: 'linear-gradient(115deg, #6b2333 0%, #a3434f 55%, #c9705f 100%)',
+    tone: 'light',
+    background: 'radial-gradient(65% 110% at 85% 20%, rgba(255,140,120,0.55) 0%, rgba(255,140,120,0) 60%), radial-gradient(50% 80% at 0% 100%, rgba(226,160,63,0.28) 0%, rgba(226,160,63,0) 60%), linear-gradient(135deg, #fff4e2 0%, #f1dcc1 100%)',
     images: [cover('dress', 2), cover('sneakers'), cover('handbag', 1)],
   },
   {
     eyebrow: 'Home & kitchen',
-    title: 'Make every corner better',
+    title: 'Make every corner feel new',
     subtitle: 'Cookware, furniture, appliances and decor at everyday low prices.',
     cta: 'Shop home',
     href: '/products?category=home-kitchen',
-    background: 'linear-gradient(115deg, #24402f 0%, #3f6b4d 55%, #6b9470 100%)',
+    tone: 'dark',
+    background: 'radial-gradient(70% 110% at 78% 35%, rgba(214,132,72,0.45) 0%, rgba(214,132,72,0) 62%), linear-gradient(135deg, #1e0d07 0%, #4a2414 100%)',
     images: [cover('cookware'), cover('chair'), cover('lamp')],
   },
   {
     eyebrow: 'Sports & fitness',
-    title: 'Gear up for game day',
+    title: 'Built for game day',
     subtitle: 'Cricket bats, footballs, yoga mats and cycles from the brands players trust.',
     cta: 'Shop sports',
     href: '/products?category=sports-fitness',
-    background: 'linear-gradient(115deg, #1b2f5e 0%, #2c5596 55%, #4a7fc0 100%)',
+    tone: 'dark',
+    background: 'radial-gradient(75% 120% at 80% 25%, rgba(255,90,70,0.5) 0%, rgba(255,90,70,0) 60%), linear-gradient(135deg, #2a0710 0%, #6e1d32 100%)',
     images: [cover('cricket'), cover('football'), cover('gym', 2)],
   },
 ];
@@ -138,12 +142,12 @@ const QUADS = [
 
 function QuadCard({ quad, offset }: { quad: (typeof QUADS)[number]; offset: number }) {
   return (
-    <div className="flex flex-col rounded-lg bg-white p-4">
-      <h2 className="mb-3 text-lg leading-snug font-bold text-ink">{quad.title}</h2>
+    <div className="flex flex-col rounded-2xl bg-card p-5">
+      <h2 className="mb-4 font-display text-xl leading-snug font-semibold text-ink">{quad.title}</h2>
       <div className="grid flex-1 grid-cols-2 gap-x-3 gap-y-2">
         {quad.tiles.map((t, i) => (
           <Link key={t.label} href={t.href} className="group">
-            <div className="aspect-square overflow-hidden rounded bg-gray-50">
+            <div className="plate aspect-square overflow-hidden rounded-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={cover(t.group, (i + offset) % 3)}
@@ -154,11 +158,11 @@ function QuadCard({ quad, offset }: { quad: (typeof QUADS)[number]; offset: numb
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
-            <p className="mt-1 text-xs text-ink group-hover:text-link">{t.label}</p>
+            <p className="mt-1.5 text-xs font-medium text-ink group-hover:text-link">{t.label}</p>
           </Link>
         ))}
       </div>
-      <Link href={quad.href} className="mt-3 text-sm text-link hover:text-buy-hover hover:underline">
+      <Link href={quad.href} className="mt-4 text-sm font-medium text-link hover:text-deal hover:underline">
         Shop now
       </Link>
     </div>
@@ -177,21 +181,21 @@ export default function Home() {
     <>
       <Header />
       <main className="store flex-1">
-        <HeroCarousel slides={SLIDES} />
+        <div className="mx-auto max-w-[1500px] space-y-6 px-3 pt-4 pb-12 sm:px-6 sm:pt-6">
+          <HeroCarousel slides={SLIDES} />
 
-        <div className="relative z-10 mx-auto -mt-14 max-w-[1500px] space-y-5 px-3 pb-10 sm:-mt-32 sm:px-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {QUADS.slice(0, 4).map((q) => (
               <QuadCard key={q.title} quad={q} offset={0} />
             ))}
           </div>
 
           {/* Departments */}
-          <section aria-label="Shop by department" className="rounded-lg bg-white px-4 py-5">
+          <section aria-label="Shop by department" className="rounded-2xl bg-card px-4 py-6">
             <div className="no-scrollbar flex justify-between gap-4 overflow-x-auto">
               {DEPARTMENTS.map((d, i) => (
                 <Link key={d.slug} href={`/products?category=${d.slug}`} className="group flex w-24 shrink-0 flex-col items-center text-center">
-                  <span className="h-20 w-20 overflow-hidden rounded-full bg-gray-100 ring-1 ring-gray-200 transition-shadow group-hover:ring-2 group-hover:ring-buy">
+                  <span className="plate h-20 w-20 overflow-hidden rounded-full ring-1 ring-line transition-shadow group-hover:ring-2 group-hover:ring-buy">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={cover(d.group, i % 2)} alt="" width={80} height={80} loading="lazy" className="h-full w-full object-cover" />
                   </span>
@@ -209,7 +213,7 @@ export default function Home() {
             ))}
           </Shelf>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {QUADS.slice(4).map((q) => (
               <QuadCard key={q.title} quad={q} offset={1} />
             ))}

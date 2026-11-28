@@ -35,12 +35,12 @@ export function RecentlyViewed({ exclude }: { exclude?: string }) {
 
   if (!items.length) return null;
   return (
-    <section className="rounded-lg bg-white p-4 sm:p-5">
-      <h2 className="mb-3 text-xl font-bold text-ink">Your browsing history</h2>
+    <section className="rounded-2xl bg-card p-4 sm:p-5">
+      <h2 className="mb-3 font-display text-2xl font-semibold text-ink">Your browsing history</h2>
       <div className="no-scrollbar flex gap-3 overflow-x-auto">
         {items.map((i) => (
           <Link key={i.slug} href={`/products/${i.slug}`} className="group w-36 shrink-0">
-            <div className="aspect-square rounded-md bg-white p-1 ring-1 ring-gray-100">
+            <div className="plate aspect-square overflow-hidden rounded-md">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={i.image} alt={i.name} width={144} height={144} loading="lazy" className="h-full w-full object-contain" />
             </div>

@@ -71,7 +71,7 @@ export function BuyBox({ productId, slug, name, price, image, seller, stock: ini
   }, [slug]);
 
   return (
-    <div className="rounded-lg border border-line bg-white p-4 text-sm">
+    <div className="rounded-lg border border-line bg-card p-4 text-sm">
       <p className="text-2xl font-semibold text-ink">{inr(price)}</p>
       <p className="mt-2 flex items-start gap-1.5 text-ink">
         <Truck className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
@@ -95,7 +95,7 @@ export function BuyBox({ productId, slug, name, price, image, seller, stock: ini
             <select
               value={qty}
               onChange={(e) => setQty(Number(e.target.value))}
-              className="h-8 rounded-lg border border-gray-300 bg-gray-50 px-2 shadow-sm focus:border-link focus:outline-none"
+              className="h-8 rounded-lg border border-line bg-plate px-2 shadow-sm focus:border-link focus:outline-none"
             >
               {Array.from({ length: Math.min(10, stock) }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>{n}</option>
@@ -125,7 +125,7 @@ export function BuyBox({ productId, slug, name, price, image, seller, stock: ini
         type="button"
         onClick={toggleWishlist}
         disabled={saving}
-        className="flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white text-ink shadow-sm hover:bg-gray-50 disabled:opacity-60"
+        className="flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-line bg-card text-ink shadow-sm hover:bg-plate disabled:opacity-60"
       >
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Heart className={`h-4 w-4 ${saved ? 'fill-deal text-deal' : ''}`} />}
         {saved ? 'Saved to wishlist' : 'Add to wishlist'}

@@ -26,7 +26,7 @@ export function SortSelect({ basePath = '/products' }: { basePath?: string }) {
           sp.delete('page');
           router.push(`${basePath}${sp.size ? `?${sp}` : ''}`);
         }}
-        className="h-8 rounded-md border border-gray-300 bg-gray-50 px-2 text-sm shadow-sm hover:bg-gray-100 focus:border-link focus:outline-none"
+        className="h-8 rounded-md border border-line bg-plate px-2 text-sm shadow-sm hover:bg-plate focus:border-link focus:outline-none"
       >
         {SORTS.map((s) => (
           <option key={s.value} value={s.value}>{s.label}</option>

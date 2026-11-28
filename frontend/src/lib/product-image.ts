@@ -4,8 +4,11 @@
 // visual group, and each group has a few self-hosted photo sets in
 // public/img/p (see src/data/image-pools.json and /credits for sources).
 import pools from '@/data/image-pools.json';
+import uniqueIds from '@/data/unique-images.json';
 
 const POOLS = pools.groups as Record<string, string[][]>;
+// Catalog products each have their own generated photo (scripts/build-product-images.mjs).
+const UNIQUE = new Set(uniqueIds as string[]);
 const TYPES = Object.entries(pools.types as Record<string, string>).sort((a, b) => b[0].length - a[0].length);
 
 // Fallbacks for products whose names don't carry a known type.
@@ -40,6 +43,8 @@ export function imageGroup(name: string): string | null {
 
 /** All photos for a product (main first). */
 export function productImages(name: string, key: string = name): string[] {
+  const id = hash(name).toString(16).padStart(8, '0');
+  if (UNIQUE.has(id)) return [`/img/u/${id}.webp`];
   const group = imageGroup(name);
   const sets = group ? POOLS[group] : undefined;
   if (!sets?.length) return [pools.fallback];

@@ -44,7 +44,7 @@ export function AddToCartButton({ productId, name, slug, price, image, quantity 
     size === 'sm'
       ? 'h-8 w-full rounded-full text-xs font-medium'
       : 'h-11 w-full rounded-full text-sm font-medium';
-  const tone = buyNow ? 'bg-buy hover:bg-buy-hover' : 'bg-cta hover:bg-cta-hover';
+  const tone = buyNow ? 'bg-buy text-white hover:bg-buy-hover' : 'bg-cta text-porcelain hover:bg-cta-hover';
 
   return (
     <div>
@@ -52,7 +52,7 @@ export function AddToCartButton({ productId, name, slug, price, image, quantity 
         type="button"
         onClick={onClick}
         disabled={state === 'busy'}
-        className={`${base} ${tone} inline-flex items-center justify-center gap-1.5 text-ink shadow-[0_1px_2px_rgba(15,17,17,0.15)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-70`}
+        className={`${base} ${tone} inline-flex items-center justify-center gap-1.5 shadow-[0_1px_2px_rgba(15,17,17,0.15)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:opacity-70`}
       >
         {state === 'busy' && <Loader2 className="h-4 w-4 animate-spin" />}
         {state === 'done' && <Check className="h-4 w-4" />}
