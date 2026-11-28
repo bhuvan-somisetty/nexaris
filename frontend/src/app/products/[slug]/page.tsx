@@ -116,7 +116,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <>
       <Header />
       <TrackView slug={p.slug} name={name} price={p.price} image={images[0]} />
-      <main className="store flex-1 bg-white">
+      <main className="store flex-1 bg-card">
         <nav aria-label="Breadcrumb" className="mx-auto max-w-[1500px] px-4 pt-3 text-xs text-muted">
           <ol className="flex flex-wrap items-center gap-1">
             <li><Link href="/" className="hover:text-link hover:underline">Home</Link></li>
@@ -135,8 +135,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Gallery images={images} alt={name} />
 
           <div className="min-w-0">
-            <h1 className="text-xl leading-snug font-medium text-ink sm:text-2xl">{name}</h1>
-            <Link href={`/products?q=${encodeURIComponent(p.brand)}`} className="mt-1 inline-block text-sm text-link hover:text-buy-hover hover:underline">
+            <h1 className="font-display text-2xl leading-tight font-semibold text-ink sm:text-3xl">{name}</h1>
+            <Link href={`/products?q=${encodeURIComponent(p.brand)}`} className="mt-1 inline-block text-sm text-link hover:text-deal hover:underline">
               Visit the {p.brand} Store
             </Link>
             {p.reviews > 0 && (
@@ -194,13 +194,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           )}
 
           <section className="border-t border-line pt-6">
-            <h2 className="mb-3 text-xl font-bold text-ink">Product information</h2>
+            <h2 className="mb-3 font-display text-2xl font-semibold text-ink">Product information</h2>
             <div className="max-w-3xl overflow-hidden rounded-lg border border-line">
               <table className="w-full text-sm">
                 <tbody>
                   {specs.map((s) => (
                     <tr key={s.name} className="border-b border-line last:border-0">
-                      <th scope="row" className="w-2/5 bg-gray-50 px-4 py-2.5 text-left font-semibold text-ink">{s.name}</th>
+                      <th scope="row" className="w-2/5 bg-plate px-4 py-2.5 text-left font-semibold text-ink">{s.name}</th>
                       <td className="px-4 py-2.5 text-ink">{s.value}</td>
                     </tr>
                   ))}
@@ -221,7 +221,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           )}
 
           <section className="border-t border-line pt-6">
-            <h2 className="mb-4 text-xl font-bold text-ink">Customer reviews</h2>
+            <h2 className="mb-4 font-display text-2xl font-semibold text-ink">Customer reviews</h2>
             <ProductReviews productId={p.id} />
           </section>
 

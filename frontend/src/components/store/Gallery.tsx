@@ -19,7 +19,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
               aria-label={`Image ${i + 1}`}
               onMouseEnter={() => setActive(i)}
               onClick={() => setActive(i)}
-              className={`h-14 w-14 overflow-hidden rounded-md border bg-white p-0.5 ${i === active ? 'border-link ring-2 ring-link/30' : 'border-gray-300 hover:border-gray-500'}`}
+              className={`h-14 w-14 plate overflow-hidden rounded-md border p-0.5 ${i === active ? 'border-link ring-2 ring-link/30' : 'border-line hover:border-[#bfae98]'}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt="" width={56} height={56} className="h-full w-full object-contain" />
@@ -28,7 +28,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
         </div>
       )}
       <div
-        className="relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-lg bg-white"
+        className="plate relative aspect-square w-full cursor-zoom-in overflow-hidden rounded-lg"
         onMouseMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });

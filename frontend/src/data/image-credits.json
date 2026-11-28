@@ -109,6 +109,22 @@
   "url": "https://www.rawpixel.com/image/5928381/photo-image-public-domain-t-shirt-free"
  },
  {
+  "image": "/img/p/tshirt-7.webp",
+  "source": "rawpixel",
+  "title": "Black t-shirt png sticker apparel",
+  "creator": null,
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/6870703/png-sticker-black-tshirt"
+ },
+ {
+  "image": "/img/p/tshirt-8.webp",
+  "source": "rawpixel",
+  "title": "Stack of folded t-shirts",
+  "creator": null,
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/11515802/stack-folded-t-shirts"
+ },
+ {
   "image": "/img/p/polo-0.webp",
   "source": "flickr",
   "title": "Blue polo shirt",
@@ -207,15 +223,55 @@
   "url": "https://stocksnap.io/photo/fashion-waist-VVCEOWJ6GM"
  },
  {
-  "image": "/img/p/trousers-0.webp",
-  "source": "flickr",
-  "title": "Pants",
-  "creator": "Menswear Market",
-  "license": "BY 2.0",
-  "url": "https://www.flickr.com/photos/85546319@N04/11299668233"
+  "image": "/img/p/jeans-5.webp",
+  "source": "stocksnap",
+  "title": "Blue Denim",
+  "creator": "it's me neosiam",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/blue-denim-QBSVGRFT2Y"
  },
  {
-  "image": "/img/p/trousers-1.webp",
+  "image": "/img/p/jeans-6.webp",
+  "source": "stocksnap",
+  "title": "Blue Jeans",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/blue-jeans-BCRQWOTPWM"
+ },
+ {
+  "image": "/img/p/jeans-7.webp",
+  "source": "stocksnap",
+  "title": "Blue Jeans",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/blue-jeans-UNVCFEO2HD"
+ },
+ {
+  "image": "/img/p/jeans-8.webp",
+  "source": "stocksnap",
+  "title": "Denim Pocket",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/denim-pocket-4UWBPTYDWI"
+ },
+ {
+  "image": "/img/p/jeans-9.webp",
+  "source": "rawpixel",
+  "title": "Dirty jeans grass floor",
+  "creator": null,
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/6035981/photo-image-public-domain-plant-blue"
+ },
+ {
+  "image": "/img/p/jeans-10.webp",
+  "source": "rawpixel",
+  "title": "indigo, tubular construction silk embroidered",
+  "creator": null,
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/7654393/photo-image-vintage-art-public-domain"
+ },
+ {
+  "image": "/img/p/jeans-11.webp",
   "source": "flickr",
   "title": "men's cargo pants 3316",
   "creator": "May Lee213",
@@ -223,7 +279,7 @@
   "url": "https://www.flickr.com/photos/69356336@N02/7260300856"
  },
  {
-  "image": "/img/p/trousers-2.webp",
+  "image": "/img/p/jeans-12.webp",
   "source": "flickr",
   "title": "men's cargo pants 3316",
   "creator": "May Lee213",
@@ -231,12 +287,20 @@
   "url": "https://www.flickr.com/photos/69356336@N02/7260294904"
  },
  {
-  "image": "/img/p/trousers-3.webp",
+  "image": "/img/p/jeans-13.webp",
   "source": "flickr",
   "title": "men's cargo pants 3316",
   "creator": "May Lee213",
   "license": "BY-SA 2.0",
   "url": "https://www.flickr.com/photos/69356336@N02/7260300522"
+ },
+ {
+  "image": "/img/p/trousers-0.webp",
+  "source": "flickr",
+  "title": "Pants",
+  "creator": "Menswear Market",
+  "license": "BY 2.0",
+  "url": "https://www.flickr.com/photos/85546319@N04/11299668233"
  },
  {
   "image": "/img/p/trousers-4.webp",
@@ -503,6 +567,118 @@
   "url": "https://www.flickr.com/photos/166386235@N07/43430856134"
  },
  {
+  "image": "/img/p/saree-6.webp",
+  "source": "stocksnap",
+  "title": "Sari Fabric",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/sari-fabric-2G3VPGYPBQ"
+ },
+ {
+  "image": "/img/p/saree-7.webp",
+  "source": "stocksnap",
+  "title": "Sari Fabric",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/sari-fabric-WXYINWDULE"
+ },
+ {
+  "image": "/img/p/saree-8.webp",
+  "source": "rawpixel",
+  "title": "Colorful Sari Fabric",
+  "creator": null,
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/5967231/colorful-sari-fabric"
+ },
+ {
+  "image": "/img/p/saree-9.webp",
+  "source": "stocksnap",
+  "title": "Sari Scarf",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/sari-scarf-HKSJ19ZNPA"
+ },
+ {
+  "image": "/img/p/saree-10.webp",
+  "source": "stocksnap",
+  "title": "Sari Scarf",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/sari-scarf-TST1HTSGMX"
+ },
+ {
+  "image": "/img/p/saree-11.webp",
+  "source": "stocksnap",
+  "title": "Colorful Sari",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/colorful-sari-TNYTJ4YJBD"
+ },
+ {
+  "image": "/img/p/saree-12.webp",
+  "source": "stocksnap",
+  "title": "Sari Scarf",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/sari-scarf-TDLN0K7OLA"
+ },
+ {
+  "image": "/img/p/saree-13.webp",
+  "source": "stocksnap",
+  "title": "Colorful Sari",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/colorful-sari-RLKEERS2KW"
+ },
+ {
+  "image": "/img/p/saree-14.webp",
+  "source": "stocksnap",
+  "title": "Colorful Sari",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/colorful-sari-YTFB7K3MOI"
+ },
+ {
+  "image": "/img/p/saree-15.webp",
+  "source": "stocksnap",
+  "title": "Sari Scarf",
+  "creator": "Seacoast Sage",
+  "license": "CC0 1.0",
+  "url": "https://stocksnap.io/photo/sari-scarf-I0UJK7OLCQ"
+ },
+ {
+  "image": "/img/p/saree-16.webp",
+  "source": "rawpixel",
+  "title": "Sari; heavy wine colored silk",
+  "creator": null,
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/7656160/photo-image-vintage-art-gold"
+ },
+ {
+  "image": "/img/p/saree-17.webp",
+  "source": "rawpixel",
+  "title": "weft ikat; border print; navy",
+  "creator": null,
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/7651191/image-vintage-art-border"
+ },
+ {
+  "image": "/img/p/saree-18.webp",
+  "source": "rawpixel",
+  "title": "Part of a Sari",
+  "creator": "clevelandart",
+  "license": "CC0 1.0",
+  "url": "https://www.rawpixel.com/image/9648770/part-sari"
+ },
+ {
+  "image": "/img/p/saree-19.webp",
+  "source": "wordpress",
+  "title": "A row of five colorful Indian textiles displayed together at Bapu Bazar, Jaipur.",
+  "creator": "Sunil Kumar Sharma",
+  "license": "CC0 1.0",
+  "url": "https://wordpress.org/photos/photo/40168a5473/"
+ },
+ {
   "image": "/img/p/kurti-0.webp",
   "source": "flickr",
   "title": "Anarkali – A Cinema Feature",
@@ -527,6 +703,20 @@
   "url": "https://www.flickr.com/photos/53326337@N00/22861570686"
  },
  {
+  "image": "/img/p/kurti-3.webp",
+  "source": "DummyJSON",
+  "title": "Marni Red & Black Suit",
+  "license": "Free to use",
+  "url": "https://dummyjson.com"
+ },
+ {
+  "image": "/img/p/kurti-4.webp",
+  "source": "DummyJSON",
+  "title": "Gray Dress",
+  "license": "Free to use",
+  "url": "https://dummyjson.com"
+ },
+ {
   "image": "/img/p/top-0.webp",
   "source": "rawpixel",
   "title": "Blouse",
@@ -543,13 +733,6 @@
   "url": "https://wordpress.org/photos/photo/11768db8c4/"
  },
  {
-  "image": "/img/p/top-4.webp",
-  "source": "DummyJSON",
-  "title": "Gray Dress",
-  "license": "Free to use",
-  "url": "https://dummyjson.com"
- },
- {
   "image": "/img/p/dress-0.webp",
   "source": "DummyJSON",
   "title": "Black Women's Gown",
@@ -560,13 +743,6 @@
   "image": "/img/p/dress-1.webp",
   "source": "DummyJSON",
   "title": "Dress Pea",
-  "license": "Free to use",
-  "url": "https://dummyjson.com"
- },
- {
-  "image": "/img/p/dress-2.webp",
-  "source": "DummyJSON",
-  "title": "Marni Red & Black Suit",
   "license": "Free to use",
   "url": "https://dummyjson.com"
  },

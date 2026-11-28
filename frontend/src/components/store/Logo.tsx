@@ -1,14 +1,31 @@
-/** Nexaris mark (shopping-bag tile) + wordmark. */
+/**
+ * Nexaris mark: a hairline ring holding a serif "N" with a vermillion point,
+ * beside a high-contrast serif wordmark.
+ */
 export function Logo({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
-  const text = tone === 'light' ? '#ffffff' : '#0f1111';
+  const ink = tone === 'light' ? 'text-porcelain' : 'text-ink';
   return (
-    <svg viewBox="0 0 132 30" className="h-7 w-auto" role="img" aria-label="Nexaris">
-      <rect x="0" y="2" width="26" height="26" rx="7" fill="#ffa41c" />
-      <path d="M7.5 11.5h11l-1 11.5h-9z" fill="#111a2c" />
-      <path d="M10.2 11.5V10a2.8 2.8 0 0 1 5.6 0v1.5" stroke="#111a2c" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      <text x="33" y="21.5" fill={text} fontFamily="var(--font-geist-sans), Arial, sans-serif" fontSize="21" fontWeight="700" letterSpacing="-0.4">
-        nexaris
-      </text>
-    </svg>
+    <span className={`inline-flex items-center gap-2.5 ${ink}`} aria-label="Nexaris">
+      <svg viewBox="0 0 40 40" className="h-8 w-8 shrink-0" aria-hidden>
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1" />
+        <circle cx="20" cy="20" r="15.5" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="0.75" />
+        <text
+          x="20"
+          y="27.2"
+          textAnchor="middle"
+          fill="currentColor"
+          fontFamily="var(--font-fraunces), Georgia, serif"
+          fontSize="21"
+          fontWeight="500"
+          fontStyle="italic"
+        >
+          N
+        </text>
+        <circle cx="31.2" cy="9.6" r="2.4" fill="#ff493d" />
+      </svg>
+      <span aria-hidden className="font-display text-[1.6rem] leading-none font-medium tracking-[-0.01em]">
+        Nexaris
+      </span>
+    </span>
   );
 }

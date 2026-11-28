@@ -1,24 +1,33 @@
 @import "tailwindcss";
 
-@theme {
+/* Fonts come from next/font variables set on <body>, so they must be inlined. */
+@theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
 
-  /* Storefront palette */
-  --color-ink: #0f1111;
-  --color-muted: #565959;
-  --color-page: #eef0f3;
-  --color-line: #dde1e6;
-  --color-nav: #111a2c;
-  --color-nav2: #1c2a44;
-  --color-cta: #ffd814;
-  --color-cta-hover: #f7ca00;
-  --color-buy: #ffa41c;
-  --color-buy-hover: #fa8900;
-  --color-link: #0a66c2;
-  --color-deal: #cc0c39;
-  --color-ok: #067d62;
-  --color-star: #f5a623;
+@theme {
+
+
+  /* Storefront palette: Black Cherry, Porcelain and one Vermillion accent */
+  --color-ink: #1f0a10;
+  --color-muted: #6f5b57;
+  --color-page: #f6efe4;
+  --color-card: #fffbf5;
+  --color-plate: #f2e9db;
+  --color-line: #e6d9c6;
+  --color-porcelain: #fff0d5;
+  --color-nav: #24060e;
+  --color-nav2: #430d1c;
+  --color-cta: #430d1c;
+  --color-cta-hover: #5c1729;
+  --color-buy: #ff493d;
+  --color-buy-hover: #e8382d;
+  --color-link: #8c2438;
+  --color-deal: #d8352b;
+  --color-ok: #2f6b4c;
+  --color-star: #e2a03f;
 
   /*
    * Account, seller and admin pages were written against a dark slate scale.
@@ -26,32 +35,37 @@
    * become white/grey and "light" text becomes ink. New storefront code uses
    * gray/neutral and the palette above, never slate.
    */
-  --color-slate-50: #030712;
-  --color-slate-100: #111827;
-  --color-slate-200: #1f2937;
-  --color-slate-300: #374151;
-  --color-slate-400: #4b5563;
-  --color-slate-500: #6b7280;
-  --color-slate-600: #9ca3af;
-  --color-slate-700: #d1d5db;
-  --color-slate-800: #e5e7eb;
-  --color-slate-900: #ffffff;
-  --color-slate-950: #f3f4f6;
+  --color-slate-50: #1a080d;
+  --color-slate-100: #24100f;
+  --color-slate-200: #33201d;
+  --color-slate-300: #4a3631;
+  --color-slate-400: #5e4a45;
+  --color-slate-500: #7a6660;
+  --color-slate-600: #a8978d;
+  --color-slate-700: #d9cbb8;
+  --color-slate-800: #ebdfcd;
+  --color-slate-900: #fffbf5;
+  --color-slate-950: #f6efe4;
 
-  /* Indigo/purple accents become the storefront blue */
-  --color-indigo-300: #1d4ed8;
-  --color-indigo-400: #1d4ed8;
-  --color-indigo-500: #2563eb;
-  --color-indigo-600: #1d4ed8;
-  --color-indigo-700: #1e40af;
-  --color-purple-300: #1e40af;
-  --color-purple-400: #1e40af;
-  --color-purple-500: #1d4ed8;
-  --color-purple-600: #1e40af;
-  --color-purple-700: #1e3a8a;
-  --color-violet-500: #1d4ed8;
-  --color-violet-600: #1e40af;
-  --color-pink-500: #2563eb;
+  /* Indigo/purple/blue accents become Black Cherry and Vermillion */
+  --color-indigo-300: #8c2438;
+  --color-indigo-400: #8c2438;
+  --color-indigo-500: #6b1a2c;
+  --color-indigo-600: #430d1c;
+  --color-indigo-700: #2f0913;
+  --color-purple-300: #c2412f;
+  --color-purple-400: #c2412f;
+  --color-purple-500: #e8412f;
+  --color-purple-600: #d8352b;
+  --color-purple-700: #b32b22;
+  --color-violet-500: #6b1a2c;
+  --color-violet-600: #430d1c;
+  --color-pink-500: #ff493d;
+  --color-blue-300: #8c2438;
+  --color-blue-400: #8c2438;
+  --color-blue-500: #6b1a2c;
+  --color-blue-600: #430d1c;
+  --color-sky-400: #8c2438;
 }
 
 body {
@@ -85,9 +99,24 @@ body {
 .text-amber-300:not(.store *), .text-amber-400:not(.store *) { color: #b45309; }
 .text-yellow-400:not(.store *) { color: #a16207; }
 .text-rose-300:not(.store *), .text-rose-400:not(.store *), .text-red-300:not(.store *), .text-red-400:not(.store *) { color: #b91c1c; }
-.text-sky-400:not(.store *), .text-blue-300:not(.store *), .text-blue-400:not(.store *), .text-cyan-400:not(.store *) { color: #1d4ed8; }
+.text-sky-400:not(.store *), .text-blue-300:not(.store *), .text-blue-400:not(.store *), .text-cyan-400:not(.store *) { color: #8c2438; }
 .text-orange-400:not(.store *) { color: #c2410c; }
 .text-teal-400:not(.store *) { color: #0f766e; }
+
+/* Product photo plate: white photo backgrounds blend into a warm porcelain tile. */
+.plate { background: var(--color-plate); }
+.plate img { mix-blend-mode: multiply; }
+
+/* Film grain for hero gradients */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
 /* Horizontal shelves */
 .no-scrollbar { scrollbar-width: none; }

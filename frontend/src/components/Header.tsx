@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-import { Bell, ChevronDown, Heart, LogOut, MapPin, Menu, Package, Shield, ShoppingCart, Store, User as UserIcon, X } from 'lucide-react';
+import { Bell, ChevronDown, Heart, LogOut, Menu, Package, Shield, ShoppingBag, Store, User as UserIcon, X } from 'lucide-react';
 import { api } from '../lib/api';
 import { SearchBar } from './SearchBar';
 import { Logo } from './store/Logo';
@@ -64,38 +64,30 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <header className="store sticky top-0 z-50 w-full text-white">
+    <header className="store sticky top-0 z-50 w-full text-white shadow-[0_1px_0_rgba(0,0,0,0.25)]">
       {/* Main bar */}
-      <div className="bg-nav">
-        <div className="mx-auto flex h-14 max-w-[1500px] items-center gap-2 px-3 sm:gap-4 sm:px-4">
+      <div className="grain relative bg-[radial-gradient(120%_180%_at_85%_0%,#5c1729_0%,#2a0811_45%,#1a050b_100%)]">
+        <div className="relative z-10 mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-3 sm:gap-6 sm:px-6">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="rounded p-1.5 hover:bg-white/10 md:hidden"
+            className="rounded-full p-2 text-porcelain hover:bg-white/10 md:hidden"
             aria-label="Open menu"
           >
-            <Menu className="h-6 w-6" />
+            <Menu className="h-5 w-5" />
           </button>
 
-          <Link href="/" className="shrink-0 rounded px-1 py-1 hover:outline hover:outline-1 hover:outline-white/70" aria-label="Nexaris home">
+          <Link href="/" className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-buy" aria-label="Nexaris home">
             <Logo />
           </Link>
 
-          <div className="hidden shrink-0 items-center gap-1 rounded px-1.5 py-1 text-xs leading-tight hover:outline hover:outline-1 hover:outline-white/70 lg:flex">
-            <MapPin className="h-4 w-4 text-white/80" />
-            <span>
-              <span className="block text-white/70">Deliver to</span>
-              <span className="font-semibold">India</span>
-            </span>
-          </div>
-
-          <div className="hidden flex-1 md:block">
-            <Suspense fallback={<div className="h-10 rounded-md bg-white" />}>
-              <SearchBar />
+          <div className="hidden flex-1 justify-center md:flex">
+            <Suspense fallback={<div className="h-11 w-full max-w-2xl rounded-full bg-card" />}>
+              <SearchBar className="max-w-2xl" />
             </Suspense>
           </div>
 
-          <div className="ml-auto flex items-center gap-1 sm:gap-2 md:ml-0">
+          <div className="ml-auto flex items-center gap-1 text-porcelain md:ml-0">
             {/* Account */}
             <div ref={accountRef} className="relative">
               {user ? (
@@ -103,92 +95,84 @@ export const Header: React.FC = () => {
                   type="button"
                   onClick={() => setAccountOpen((o) => !o)}
                   aria-expanded={accountOpen}
-                  className="flex items-center gap-1 rounded px-1.5 py-1 text-left text-xs leading-tight hover:outline hover:outline-1 hover:outline-white/70"
+                  className="flex items-center gap-2 rounded-full px-3 py-2 text-sm hover:bg-white/10"
                 >
-                  <span>
-                    <span className="block text-white/70">Hello, {firstName || 'there'}</span>
-                    <span className="hidden font-semibold sm:block">Account &amp; Lists</span>
-                  </span>
-                  <ChevronDown className="h-3 w-3 text-white/70" />
+                  <UserIcon className="h-[18px] w-[18px]" />
+                  <span className="hidden max-w-28 truncate sm:inline">{firstName || 'Account'}</span>
+                  <ChevronDown className="h-3.5 w-3.5 opacity-70" />
                 </button>
               ) : (
-                <Link
-                  href={`/login${pathname && pathname !== '/login' ? `?next=${encodeURIComponent(pathname)}` : ''}`}
-                  className="block rounded px-1.5 py-1 text-xs leading-tight hover:outline hover:outline-1 hover:outline-white/70"
-                >
-                  <span className="block text-white/70">Hello, sign in</span>
-                  <span className="hidden font-semibold sm:block">Account &amp; Lists</span>
+                <Link href={`/login${pathname && pathname !== '/login' ? `?next=${encodeURIComponent(pathname)}` : ''}`} className="flex items-center gap-2 rounded-full px-3 py-2 text-sm hover:bg-white/10">
+                  <UserIcon className="h-[18px] w-[18px]" />
+                  <span className="hidden sm:inline">Sign in</span>
                 </Link>
               )}
               {accountOpen && user && (
-                <div className="absolute right-0 top-full z-50 mt-2 w-60 rounded-md bg-white py-2 text-sm text-ink shadow-xl ring-1 ring-black/5">
+                <div className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-xl bg-card py-2 text-sm text-ink shadow-2xl ring-1 ring-line">
                   <p className="px-4 pb-2 text-xs text-muted">
                     Signed in as <span className="font-medium text-ink">{user.email}</span>
                   </p>
                   {accountLinks.map(({ href, label, icon: Icon }) => (
-                    <Link key={href} href={href} className="flex items-center gap-2.5 px-4 py-2 hover:bg-gray-100">
-                      <Icon className="h-4 w-4 text-gray-500" />
+                    <Link key={href} href={href} className="flex items-center gap-2.5 px-4 py-2 hover:bg-plate">
+                      <Icon className="h-4 w-4 text-muted" />
                       {label}
                     </Link>
                   ))}
                   <button
                     type="button"
                     onClick={logout}
-                    className="mt-1 flex w-full items-center gap-2.5 border-t border-gray-100 px-4 pt-2.5 pb-1 text-left hover:text-deal"
+                    className="mt-1 flex w-full items-center gap-2.5 border-t border-line px-4 pt-2.5 pb-1 text-left hover:text-deal"
                   >
-                    <LogOut className="h-4 w-4 text-gray-500" /> Sign out
+                    <LogOut className="h-4 w-4 text-muted" /> Sign out
                   </button>
                 </div>
               )}
             </div>
 
-            <Link
-              href="/orders"
-              className="hidden rounded px-1.5 py-1 text-xs leading-tight hover:outline hover:outline-1 hover:outline-white/70 lg:block"
-            >
-              <span className="block text-white/70">Returns</span>
-              <span className="font-semibold">&amp; Orders</span>
+            <Link href="/wishlist" aria-label="Wishlist" className="hidden rounded-full p-2.5 hover:bg-white/10 sm:block">
+              <Heart className="h-[18px] w-[18px]" />
+            </Link>
+            <Link href="/orders" aria-label="Orders" className="hidden rounded-full p-2.5 hover:bg-white/10 lg:block">
+              <Package className="h-[18px] w-[18px]" />
             </Link>
 
             <Link
               href="/cart"
               aria-label={`Cart, ${cartCount} items`}
-              className="relative flex items-end gap-1 rounded px-1.5 py-1 hover:outline hover:outline-1 hover:outline-white/70"
+              className="relative ml-1 flex items-center gap-2 rounded-full bg-porcelain px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-white"
             >
-              <span className="relative">
-                <ShoppingCart className="h-7 w-7" />
-                <span className="absolute -top-1.5 left-1/2 min-w-5 -translate-x-1/2 rounded-full bg-nav px-1 text-center text-sm font-bold leading-5 text-buy">
-                  {cartCount}
-                </span>
+              <ShoppingBag className="h-[18px] w-[18px]" />
+              <span className="hidden sm:inline">Bag</span>
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-buy px-1 text-[11px] font-bold text-white">
+                {cartCount}
               </span>
-              <span className="hidden text-sm font-semibold sm:inline">Cart</span>
             </Link>
           </div>
         </div>
-        <div className="px-3 pb-2.5 md:hidden">
-          <Suspense fallback={<div className="h-10 rounded-md bg-white" />}>
+        <div className="relative z-10 px-3 pb-3 md:hidden">
+          <Suspense fallback={<div className="h-11 rounded-full bg-card" />}>
             <SearchBar />
           </Suspense>
         </div>
       </div>
 
       {/* Department bar */}
-      <nav aria-label="Departments" className="bg-nav2">
-        <div className="no-scrollbar mx-auto flex h-10 max-w-[1500px] items-center gap-1 overflow-x-auto px-2 text-sm whitespace-nowrap sm:px-3">
+      <nav aria-label="Departments" className="border-b border-white/5 bg-nav2">
+        <div className="no-scrollbar mx-auto flex h-11 max-w-[1500px] items-center gap-1 overflow-x-auto px-3 text-[13px] whitespace-nowrap text-porcelain/85 sm:px-6 lg:justify-center">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="flex items-center gap-1 rounded px-2 py-1 font-semibold hover:outline hover:outline-1 hover:outline-white/70"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-porcelain hover:bg-white/10"
           >
-            <Menu className="h-4 w-4" /> All
+            <Menu className="h-4 w-4" /> All categories
           </button>
-          <Link href="/deals" className="rounded px-2 py-1 hover:outline hover:outline-1 hover:outline-white/70">Today&apos;s Deals</Link>
+          <Link href="/deals" className="rounded-full px-3 py-1.5 font-medium text-[#ff8a80] hover:bg-white/10">Today&apos;s Deals</Link>
           {QUICK_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded px-2 py-1 hover:outline hover:outline-1 hover:outline-white/70">
+            <Link key={l.href} href={l.href} className="rounded-full px-3 py-1.5 hover:bg-white/10 hover:text-porcelain">
               {l.label}
             </Link>
           ))}
-          <Link href="/sellers" className="rounded px-2 py-1 hover:outline hover:outline-1 hover:outline-white/70">Sell on Nexaris</Link>
+          <Link href="/sellers" className="rounded-full px-3 py-1.5 hover:bg-white/10 hover:text-porcelain">Sell on Nexaris</Link>
         </div>
       </nav>
 
@@ -196,7 +180,7 @@ export const Header: React.FC = () => {
       {menuOpen && (
         <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/60" onClick={() => setMenuOpen(false)} />
-          <div className="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col overflow-y-auto bg-white text-ink shadow-2xl">
+          <div className="absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col overflow-y-auto bg-card text-ink shadow-2xl">
             <div className="flex items-center gap-2 bg-nav2 px-5 py-4 text-lg font-bold text-white">
               <UserIcon className="h-6 w-6 rounded-full bg-white/20 p-0.5" />
               {user ? `Hello, ${firstName || 'there'}` : 'Hello, sign in'}
@@ -206,26 +190,26 @@ export const Header: React.FC = () => {
             </div>
             <p className="px-5 pt-4 pb-1 text-base font-bold">Shop by department</p>
             {DEPARTMENTS.map((d) => (
-              <Link key={d.slug} href={`/products?category=${d.slug}`} className="px-5 py-2.5 text-sm hover:bg-gray-100">
+              <Link key={d.slug} href={`/products?category=${d.slug}`} className="px-5 py-2.5 text-sm hover:bg-plate">
                 {d.label}
               </Link>
             ))}
-            <hr className="my-2 border-gray-200" />
+            <hr className="my-2 border-line" />
             <p className="px-5 pt-2 pb-1 text-base font-bold">Help &amp; settings</p>
             {user ? (
               <>
                 {accountLinks.map(({ href, label }) => (
-                  <Link key={href} href={href} className="px-5 py-2.5 text-sm hover:bg-gray-100">{label}</Link>
+                  <Link key={href} href={href} className="px-5 py-2.5 text-sm hover:bg-plate">{label}</Link>
                 ))}
-                <button type="button" onClick={logout} className="px-5 py-2.5 text-left text-sm hover:bg-gray-100">Sign out</button>
+                <button type="button" onClick={logout} className="px-5 py-2.5 text-left text-sm hover:bg-plate">Sign out</button>
               </>
             ) : (
               <>
-                <Link href="/login" className="px-5 py-2.5 text-sm hover:bg-gray-100">Sign in</Link>
-                <Link href="/register" className="px-5 py-2.5 text-sm hover:bg-gray-100">Create account</Link>
+                <Link href="/login" className="px-5 py-2.5 text-sm hover:bg-plate">Sign in</Link>
+                <Link href="/register" className="px-5 py-2.5 text-sm hover:bg-plate">Create account</Link>
               </>
             )}
-            <Link href="/sellers" className="px-5 py-2.5 text-sm hover:bg-gray-100">Sell on Nexaris</Link>
+            <Link href="/sellers" className="px-5 py-2.5 text-sm hover:bg-plate">Sell on Nexaris</Link>
           </div>
         </div>
       )}

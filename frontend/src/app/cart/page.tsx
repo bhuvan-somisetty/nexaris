@@ -53,12 +53,12 @@ export default function CartPage() {
       <Header />
       <main className="store flex-1">
         <div className="mx-auto grid max-w-[1500px] grid-cols-1 items-start gap-5 px-3 py-5 sm:px-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <section className="rounded-lg bg-white p-5">
+          <section className="rounded-2xl bg-card p-5">
             <div className="flex items-end justify-between border-b border-line pb-3">
               <div>
-                <h1 className="text-2xl font-medium text-ink sm:text-3xl">Shopping Cart</h1>
+                <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">Shopping Cart</h1>
                 {items.length > 0 && (
-                  <button type="button" onClick={clearCart} className="mt-1 text-sm text-link hover:text-buy-hover hover:underline">
+                  <button type="button" onClick={clearCart} className="mt-1 text-sm text-link hover:text-deal hover:underline">
                     Remove all items
                   </button>
                 )}
@@ -79,9 +79,9 @@ export default function CartPage() {
                 <h2 className="text-xl font-bold text-ink">Your Nexaris Cart is empty</h2>
                 <p className="mt-1 text-sm text-muted">Check today’s deals or keep shopping. Items you add will show up here.</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Link href="/deals" className="inline-flex h-9 items-center rounded-full bg-cta px-5 text-sm text-ink hover:bg-cta-hover">Shop today’s deals</Link>
+                  <Link href="/deals" className="inline-flex h-9 items-center rounded-full bg-cta px-5 text-sm text-porcelain hover:bg-cta-hover">Shop today’s deals</Link>
                   {isGuest && (
-                    <Link href="/login?next=/cart" className="inline-flex h-9 items-center rounded-full border border-gray-300 bg-white px-5 text-sm text-ink hover:bg-gray-50">
+                    <Link href="/login?next=/cart" className="inline-flex h-9 items-center rounded-full border border-line bg-card px-5 text-sm text-ink hover:bg-plate">
                       Sign in to your account
                     </Link>
                   )}
@@ -93,7 +93,7 @@ export default function CartPage() {
                   const busy = busyId === item.id;
                   return (
                     <li key={item.id} className={`flex gap-4 py-4 ${busy ? 'opacity-60' : ''}`}>
-                      <Link href={`/products/${item.product.slug}`} className="h-28 w-28 shrink-0 sm:h-40 sm:w-40">
+                      <Link href={`/products/${item.product.slug}`} className="plate h-28 w-28 shrink-0 overflow-hidden rounded-md sm:h-40 sm:w-40">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={imageFor(item.product)} alt={item.product.name} width={160} height={160} className="h-full w-full object-contain" />
                       </Link>
@@ -114,7 +114,7 @@ export default function CartPage() {
                               value={item.quantity}
                               disabled={busy}
                               onChange={(e) => setQty(item.id, Number(e.target.value))}
-                              className="h-8 rounded-lg border border-gray-300 bg-gray-50 px-2 shadow-sm focus:border-link focus:outline-none"
+                              className="h-8 rounded-lg border border-line bg-plate px-2 shadow-sm focus:border-link focus:outline-none"
                             >
                               <option value={0}>0 (Delete)</option>
                               {Array.from({ length: Math.max(10, item.quantity) }, (_, i) => i + 1).map((n) => (
@@ -142,7 +142,7 @@ export default function CartPage() {
           </section>
 
           {items.length > 0 && !wrongRole && (
-            <aside className="rounded-lg bg-white p-5 lg:sticky lg:top-28">
+            <aside className="rounded-2xl bg-card p-5 lg:sticky lg:top-28">
               <p className="flex items-start gap-1.5 text-sm text-ok">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                 Your order is eligible for FREE delivery.
@@ -150,7 +150,7 @@ export default function CartPage() {
               <p className="mt-3 text-lg text-ink">
                 Subtotal ({count} item{count === 1 ? '' : 's'}): <span className="font-bold">{inr(subtotal)}</span>
               </p>
-              <button type="button" onClick={checkout} className="mt-4 h-10 w-full rounded-full bg-cta text-sm text-ink shadow-sm hover:bg-cta-hover">
+              <button type="button" onClick={checkout} className="mt-4 h-10 w-full rounded-full bg-cta text-sm text-porcelain shadow-sm hover:bg-cta-hover">
                 Proceed to Buy
               </button>
               {isGuest && <p className="mt-2 text-center text-xs text-muted">You’ll sign in or create an account at checkout.</p>}

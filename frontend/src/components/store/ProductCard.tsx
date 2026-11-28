@@ -15,9 +15,9 @@ export function ProductCard({
 }) {
   const off = discountPct(p.price, p.mrp);
   return (
-    <div className="group relative flex h-full flex-col rounded-lg bg-white p-3 transition-shadow hover:shadow-[0_2px_16px_rgba(15,17,17,0.12)]">
+    <div className="group relative flex h-full flex-col rounded-2xl bg-card p-3 transition-shadow hover:shadow-[0_2px_16px_rgba(15,17,17,0.12)]">
       <Link href={`/products/${p.slug}`} className="flex flex-1 flex-col" prefetch={false}>
-        <div className="relative mb-3 aspect-square overflow-hidden rounded-md bg-white">
+        <div className="plate relative mb-3 aspect-square overflow-hidden rounded-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={p.image}

@@ -80,7 +80,7 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
           {cat ? (
             <>
               <li>
-                <Link href={href({ category: cat.parent?.slug })} className="inline-flex items-center gap-1 text-ink hover:text-buy-hover">
+                <Link href={href({ category: cat.parent?.slug })} className="inline-flex items-center gap-1 text-ink hover:text-deal">
                   <ChevronLeft className="h-3.5 w-3.5" /> {cat.parent ? cat.parent.name : 'Any department'}
                 </Link>
               </li>
@@ -89,14 +89,14 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
                 .filter((c) => result.categories.some((r) => r.slug === c.slug))
                 .map((c) => (
                   <li key={c.slug} className="pl-6">
-                    <Link href={href({ category: c.slug })} className="text-ink hover:text-buy-hover">{c.name}</Link>
+                    <Link href={href({ category: c.slug })} className="text-ink hover:text-deal">{c.name}</Link>
                   </li>
                 ))}
             </>
           ) : (
             (input.q ? result.categories.slice(0, 12).map((c) => ({ slug: c.slug, name: c.name, count: c.count })) : getCategories().map((c) => ({ slug: c.slug, name: c.name, count: 0 }))).map((c) => (
               <li key={c.slug}>
-                <Link href={href({ category: c.slug })} className="text-ink hover:text-buy-hover">
+                <Link href={href({ category: c.slug })} className="text-ink hover:text-deal">
                   {c.name}
                   {c.count ? <span className="text-muted"> ({c.count})</span> : null}
                 </Link>
@@ -111,7 +111,7 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
         <ul className="space-y-1.5">
           {[4, 3].map((r) => (
             <li key={r}>
-              <Link href={href({ rating: input.rating === r ? undefined : String(r) })} className={`inline-flex items-center gap-1.5 hover:text-buy-hover ${input.rating === r ? 'font-bold' : ''}`}>
+              <Link href={href({ rating: input.rating === r ? undefined : String(r) })} className={`inline-flex items-center gap-1.5 hover:text-deal ${input.rating === r ? 'font-bold' : ''}`}>
                 <Stars value={r} size={15} /> <span>&amp; Up</span>
               </Link>
             </li>
@@ -126,8 +126,8 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
             const on = input.brand?.includes(b.name);
             return (
               <li key={b.name}>
-                <Link href={toggleBrand(b.name)} className="flex items-center gap-2 text-ink hover:text-buy-hover" aria-pressed={on}>
-                  <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-link bg-link' : 'border-gray-400 bg-white'}`}>
+                <Link href={toggleBrand(b.name)} className="flex items-center gap-2 text-ink hover:text-deal" aria-pressed={on}>
+                  <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${on ? 'border-link bg-link' : 'border-[#bfae98] bg-card'}`}>
                     {on && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
                   </span>
                   {b.name} <span className="text-muted">({b.count})</span>
@@ -145,7 +145,7 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
             const on = input.min === min && input.max === max;
             return (
               <li key={label}>
-                <Link href={on ? href({ min: undefined, max: undefined }) : href({ min: min?.toString(), max: max?.toString() })} className={`text-ink hover:text-buy-hover ${on ? 'font-bold' : ''}`}>
+                <Link href={on ? href({ min: undefined, max: undefined }) : href({ min: min?.toString(), max: max?.toString() })} className={`text-ink hover:text-deal ${on ? 'font-bold' : ''}`}>
                   {label}
                 </Link>
               </li>
@@ -156,9 +156,9 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
           {Object.entries(params)
             .filter(([k]) => !['min', 'max', 'page'].includes(k))
             .map(([k, v]) => <input key={k} type="hidden" name={k} value={one(v) ?? ''} />)}
-          <input name="min" inputMode="numeric" placeholder="₹ Min" defaultValue={input.min} aria-label="Minimum price" className="h-8 w-20 rounded border border-gray-300 px-2" />
-          <input name="max" inputMode="numeric" placeholder="₹ Max" defaultValue={input.max} aria-label="Maximum price" className="h-8 w-20 rounded border border-gray-300 px-2" />
-          <button className="h-8 rounded-full border border-gray-300 bg-white px-3 shadow-sm hover:bg-gray-50">Go</button>
+          <input name="min" inputMode="numeric" placeholder="₹ Min" defaultValue={input.min} aria-label="Minimum price" className="h-8 w-20 rounded border border-line px-2" />
+          <input name="max" inputMode="numeric" placeholder="₹ Max" defaultValue={input.max} aria-label="Maximum price" className="h-8 w-20 rounded border border-line px-2" />
+          <button className="h-8 rounded-full border border-line bg-card px-3 shadow-sm hover:bg-plate">Go</button>
         </form>
       </div>
 
@@ -167,7 +167,7 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
         <ul className="space-y-1.5">
           {[10, 25, 40].map((d) => (
             <li key={d}>
-              <Link href={href({ discount: input.discount === d ? undefined : String(d) })} className={`text-ink hover:text-buy-hover ${input.discount === d ? 'font-bold' : ''}`}>
+              <Link href={href({ discount: input.discount === d ? undefined : String(d) })} className={`text-ink hover:text-deal ${input.discount === d ? 'font-bold' : ''}`}>
                 {d}% off or more
               </Link>
             </li>
@@ -177,8 +177,8 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
 
       <div>
         <h3 className="mb-2 font-bold text-ink">Availability</h3>
-        <Link href={href({ instock: input.inStock ? undefined : '1' })} className="flex items-center gap-2 text-ink hover:text-buy-hover">
-          <span className={`flex h-4 w-4 items-center justify-center rounded-sm border ${input.inStock ? 'border-link bg-link' : 'border-gray-400 bg-white'}`}>
+        <Link href={href({ instock: input.inStock ? undefined : '1' })} className="flex items-center gap-2 text-ink hover:text-deal">
+          <span className={`flex h-4 w-4 items-center justify-center rounded-sm border ${input.inStock ? 'border-link bg-link' : 'border-[#bfae98] bg-card'}`}>
             {input.inStock && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
           </span>
           In stock only
@@ -195,7 +195,7 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
 
   return (
     <main className="store flex-1">
-      <div className="border-b border-line bg-white shadow-sm">
+      <div className="border-b border-line bg-card shadow-sm">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
           <p className="text-sm text-ink" aria-live="polite">
             {result.total ? `${from}-${to} of ${result.total.toLocaleString('en-IN')} results` : 'No results'}
@@ -212,7 +212,7 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
         <aside className="hidden w-60 shrink-0 lg:block">{filters}</aside>
 
         <div className="min-w-0 flex-1">
-          <details className="mb-4 rounded-lg bg-white p-3 lg:hidden">
+          <details className="mb-4 rounded-lg bg-card p-3 lg:hidden">
             <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-ink">
               <SlidersHorizontal className="h-4 w-4" /> Filters{activeFilters ? ' (active)' : ''}
             </summary>
@@ -220,19 +220,19 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
           </details>
 
           {result.total === 0 ? (
-            <div className="rounded-lg bg-white px-6 py-16 text-center">
-              <SearchX className="mx-auto h-12 w-12 text-gray-300" />
+            <div className="rounded-lg bg-card px-6 py-16 text-center">
+              <SearchX className="mx-auto h-12 w-12 text-[#d9cbb8]" />
               <h1 className="mt-4 text-xl font-bold text-ink">No results for {title}</h1>
               <p className="mt-1 text-sm text-muted">Try checking your spelling, removing filters or searching for something more general.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-2">
                 {['phone', 'shoes', 'watch', 'laptop', 'saree', 'headphones'].map((s) => (
-                  <Link key={s} href={`${basePath}?q=${s}`} className="rounded-full border border-gray-300 bg-white px-4 py-1.5 text-sm text-ink hover:bg-gray-50">{s}</Link>
+                  <Link key={s} href={`${basePath}?q=${s}`} className="rounded-full border border-line bg-card px-4 py-1.5 text-sm text-ink hover:bg-plate">{s}</Link>
                 ))}
               </div>
             </div>
           ) : (
             <>
-              <h1 className="mb-3 text-xl font-bold text-ink">Results</h1>
+              <h1 className="mb-3 font-display text-2xl font-semibold text-ink">Results</h1>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                 {result.items.map((p, i) => (
                   <ProductCard key={p.id} p={toCard(p)} priority={i < 4} />
@@ -242,27 +242,27 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
               {result.pages > 1 && (
                 <nav aria-label="Pagination" className="mt-8 flex items-center justify-center gap-1 text-sm">
                   {result.page > 1 ? (
-                    <Link href={href({ page: String(result.page - 1) })} className="flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 hover:bg-gray-50">
+                    <Link href={href({ page: String(result.page - 1) })} className="flex items-center gap-1 rounded-md border border-line bg-card px-3 py-2 hover:bg-plate">
                       <ChevronLeft className="h-4 w-4" /> Previous
                     </Link>
                   ) : (
-                    <span className="flex items-center gap-1 rounded-md border border-gray-200 px-3 py-2 text-gray-400"><ChevronLeft className="h-4 w-4" /> Previous</span>
+                    <span className="flex items-center gap-1 rounded-md border border-line px-3 py-2 text-muted"><ChevronLeft className="h-4 w-4" /> Previous</span>
                   )}
                   {pageWindow(result.page, result.pages).map((n, i) =>
                     n === 0 ? (
                       <span key={`gap${i}`} className="px-2 text-muted">…</span>
                     ) : n === result.page ? (
-                      <span key={n} aria-current="page" className="rounded-md border border-ink bg-white px-3.5 py-2 font-bold">{n}</span>
+                      <span key={n} aria-current="page" className="rounded-md border border-ink bg-card px-3.5 py-2 font-bold">{n}</span>
                     ) : (
-                      <Link key={n} href={href({ page: String(n) })} className="rounded-md px-3.5 py-2 hover:bg-white">{n}</Link>
+                      <Link key={n} href={href({ page: String(n) })} className="rounded-md px-3.5 py-2 hover:bg-card">{n}</Link>
                     ),
                   )}
                   {result.page < result.pages ? (
-                    <Link href={href({ page: String(result.page + 1) })} className="flex items-center gap-1 rounded-md border border-gray-300 bg-white px-3 py-2 hover:bg-gray-50">
+                    <Link href={href({ page: String(result.page + 1) })} className="flex items-center gap-1 rounded-md border border-line bg-card px-3 py-2 hover:bg-plate">
                       Next <ChevronRight className="h-4 w-4" />
                     </Link>
                   ) : (
-                    <span className="flex items-center gap-1 rounded-md border border-gray-200 px-3 py-2 text-gray-400">Next <ChevronRight className="h-4 w-4" /></span>
+                    <span className="flex items-center gap-1 rounded-md border border-line px-3 py-2 text-muted">Next <ChevronRight className="h-4 w-4" /></span>
                   )}
                 </nav>
               )}
