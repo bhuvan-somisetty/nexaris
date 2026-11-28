@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { useRouter } from 'next/navigation';
 import { MapPin, Plus, Loader2, CreditCard, Sparkles, CheckCircle2, AlertCircle, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
+import { imageFor } from '@/lib/product-image';
 
 interface Address {
   id: string;
@@ -80,7 +81,7 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (!authLoading) {
       if (!user) {
-        router.push('/login');
+        router.push('/login?next=/checkout');
       } else if (user.role !== 'CUSTOMER') {
         router.push('/');
       } else {
@@ -483,14 +484,14 @@ export default function CheckoutPage() {
                     const price = item.variant?.price
                       ? parseFloat(item.variant.price)
                       : parseFloat(item.product.price);
-                    const img = item.product.images?.[0]?.url;
+                    const img = imageFor(item.product);
 
                     return (
                       <div key={item.id} className="flex py-3.5 gap-4 items-center">
                         <div className="h-12 w-12 rounded-lg bg-slate-900 border border-slate-900 overflow-hidden shrink-0 relative">
                           {img && (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={img} alt={item.product.name} className="h-full w-full object-cover" />
+                            <img src={img} alt={item.product.name} className="h-full w-full object-contain bg-white" />
                           )}
                         </div>
                         <div className="flex-1 min-w-0">

@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { useRouter } from 'next/navigation';
 import { Package, Clock, Truck, CheckCircle, Search, RefreshCw, AlertCircle, ShoppingBag, Eye, Edit3, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { imageFor } from '@/lib/product-image';
 
 interface OrderItem {
   id: string;
@@ -260,9 +261,9 @@ export default function SellerOrdersPage() {
                           <td className="p-4">
                             <div className="flex items-center gap-3">
                               <div className="h-9 w-9 rounded-lg bg-slate-900 border border-slate-850 overflow-hidden relative shrink-0 flex items-center justify-center">
-                                {item.productImage ? (
+                                {item ? (
                                   // eslint-disable-next-line @next/next/no-img-element
-                                  <img src={item.productImage} alt={item.productName} className="h-full w-full object-cover" />
+                                  <img src={imageFor({ name: item.productName }, item.productImage)} alt={item.productName} className="h-full w-full object-contain bg-white" />
                                 ) : (
                                   <ShoppingBag className="h-4 w-4 text-slate-700" />
                                 )}

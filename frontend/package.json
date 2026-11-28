@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "catalog": "node scripts/build-catalog.mjs"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.55.0",
