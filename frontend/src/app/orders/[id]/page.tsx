@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { useRouter } from 'next/navigation';
 import { Loader2, ArrowLeft, MapPin, Calendar, CreditCard, ShoppingBag, CheckCircle, Clock, Truck, ShieldCheck, XCircle, AlertTriangle, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
+import { imageFor } from '@/lib/product-image';
 
 interface OrderTimeline {
   id: string;
@@ -316,9 +317,9 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                       <div key={item.id} className="flex flex-col sm:flex-row py-4 gap-4 sm:items-center">
                         <div className="flex items-center gap-4 flex-1 min-w-0">
                           <div className="h-12 w-12 rounded-lg bg-slate-900 border border-slate-900 overflow-hidden shrink-0 relative flex items-center justify-center">
-                            {item.productImage ? (
+                            {item ? (
                               // eslint-disable-next-line @next/next/no-img-element
-                              <img src={item.productImage} alt={item.productName} className="h-full w-full object-cover" />
+                              <img src={imageFor({ name: item.productName }, item.productImage)} alt={item.productName} className="h-full w-full object-contain bg-white" />
                             ) : (
                               <ShoppingBag className="h-5 w-5 text-slate-700" />
                             )}

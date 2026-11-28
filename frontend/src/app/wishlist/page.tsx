@@ -6,6 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Header } from '@/components/Header';
 import { Heart, Trash2, ShoppingCart, Loader2, AlertCircle, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import { imageFor } from '@/lib/product-image';
 
 export default function WishlistPage() {
   const { user, loading: authLoading } = useAuth();
@@ -124,7 +125,7 @@ export default function WishlistPage() {
                   ? parseFloat(item.variant.price)
                   : parseFloat(item.product.price);
                 const isProcessing = actionItemId === item.id;
-                const itemImg = item.product.images?.[0]?.url;
+                const itemImg = imageFor(item.product);
 
                 return (
                   <div
@@ -135,7 +136,7 @@ export default function WishlistPage() {
                     <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-xl bg-slate-900 overflow-hidden border border-slate-900 shrink-0 relative">
                       {itemImg ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={itemImg} alt={item.product.name} className="h-full w-full object-cover" />
+                        <img src={itemImg} alt={item.product.name} className="h-full w-full object-contain bg-white" />
                       ) : (
                         <div className="h-full w-full flex items-center justify-center text-[10px] text-slate-650 font-mono">
                           No Image

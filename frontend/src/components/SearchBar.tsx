@@ -1,107 +1,143 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Search, TrendingUp, Clock } from 'lucide-react';
-import { getAutocompleteSuggestions, getTrendingSearches } from '../lib/api';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Search, Tag } from 'lucide-react';
+import { DEPARTMENTS } from '@/lib/departments';
 
+interface Suggestion {
+  label: string;
+  href: string;
+  kind: 'category' | 'product';
+}
+
+/** Header search: department scope + instant suggestions from /api/suggest. */
 export const SearchBar: React.FC<{ className?: string }> = ({ className = '' }) => {
   const router = useRouter();
-  const [q, setQ] = useState('');
-  const [suggestions, setSuggestions] = useState<string[]>([]);
-  const [trending, setTrending] = useState<string[]>([]);
+  const params = useSearchParams();
+  const [query, setQuery] = useState(params.get('q') ?? '');
+  const [scope, setScope] = useState(params.get('category') ?? '');
+  const [items, setItems] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const boxRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLFormElement>(null);
+  const listId = useId();
 
-  // Trending searches (shown when the box is empty)
   useEffect(() => {
-    getTrendingSearches()
-      .then((r) => setTrending((r.queries || []).slice(0, 6)))
-      .catch(() => {});
-  }, []);
+    setQuery(params.get('q') ?? '');
+  }, [params]);
 
-  // Debounced autocomplete
   useEffect(() => {
-    if (!q.trim()) {
-      setSuggestions([]);
+    const q = query.trim();
+    if (q.length < 2) {
+      setItems([]);
       return;
     }
-    const t = setTimeout(() => {
-      getAutocompleteSuggestions(q.trim())
-        .then((r) => setSuggestions((r.suggestions || []).slice(0, 8)))
-        .catch(() => setSuggestions([]));
-    }, 180);
-    return () => clearTimeout(t);
-  }, [q]);
+    const ctrl = new AbortController();
+    const t = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/suggest?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+        if (res.ok) setItems((await res.json()).suggestions);
+      } catch {
+        /* typing again aborts the previous request */
+      }
+    }, 120);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [query]);
 
-  // Close on outside click
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
+    const close = (e: MouseEvent) => {
       if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
   }, []);
 
-  const go = (term: string) => {
-    const v = term.trim();
+  const go = (href: string) => {
     setOpen(false);
     setActive(-1);
-    router.push(v ? `/products?q=${encodeURIComponent(v)}` : '/products');
+    router.push(href);
   };
 
-  const list = q.trim() ? suggestions : trending;
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (active >= 0 && items[active]) return go(items[active].href);
+    const sp = new URLSearchParams();
+    if (query.trim()) sp.set('q', query.trim());
+    if (scope) sp.set('category', scope);
+    go(`/products${sp.size ? `?${sp}` : ''}`);
+  };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, list.length - 1)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, -1)); }
-    else if (e.key === 'Enter') { e.preventDefault(); go(active >= 0 && list[active] ? list[active] : q); }
-    else if (e.key === 'Escape') { setOpen(false); }
+    if (!open || !items.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActive((a) => (a + 1) % items.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive((a) => (a <= 0 ? items.length - 1 : a - 1));
+    } else if (e.key === 'Escape') {
+      setOpen(false);
+    }
   };
 
   return (
-    <div ref={boxRef} className={`relative ${className}`}>
-      <form
-        onSubmit={(e) => { e.preventDefault(); go(active >= 0 && list[active] ? list[active] : q); }}
-        className="flex items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-900/80 focus-within:border-indigo-500 transition-colors"
+    <form ref={boxRef} onSubmit={submit} role="search" className={`relative flex h-10 w-full rounded-md bg-white focus-within:ring-2 focus-within:ring-buy ${className}`}>
+      <label className="sr-only" htmlFor={`${listId}-scope`}>Search in</label>
+      <select
+        id={`${listId}-scope`}
+        value={scope}
+        onChange={(e) => setScope(e.target.value)}
+        className="hidden max-w-[8.5rem] cursor-pointer rounded-l-md border-r border-gray-300 bg-gray-100 px-2 text-xs text-gray-700 hover:bg-gray-200 focus:outline-none sm:block"
       >
-        <Search className="ml-3 h-4 w-4 shrink-0 text-slate-500" />
-        <input
-          value={q}
-          onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(-1); }}
-          onFocus={() => setOpen(true)}
-          onKeyDown={onKeyDown}
-          placeholder="Search products, brands and categories…"
-          className="w-full bg-transparent px-2.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
-        />
-        <button type="submit" className="h-full bg-gradient-to-r from-indigo-500 to-purple-600 px-4 py-2 text-sm font-semibold text-white hover:from-indigo-600 hover:to-purple-700 transition-colors">
-          Search
-        </button>
-      </form>
+        <option value="">All</option>
+        {DEPARTMENTS.map((d) => (
+          <option key={d.slug} value={d.slug}>{d.label}</option>
+        ))}
+      </select>
+      <input
+        value={query}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setOpen(true);
+          setActive(-1);
+        }}
+        onFocus={() => setOpen(true)}
+        onKeyDown={onKeyDown}
+        placeholder="Search Nexaris"
+        aria-label="Search products"
+        role="combobox"
+        aria-expanded={open && items.length > 0}
+        aria-controls={listId}
+        aria-autocomplete="list"
+        className="min-w-0 flex-1 rounded-l-md bg-transparent px-3 text-[15px] text-ink placeholder:text-gray-500 focus:outline-none sm:rounded-none"
+      />
+      <button type="submit" aria-label="Search" className="flex w-12 items-center justify-center rounded-r-md bg-buy text-ink hover:bg-buy-hover">
+        <Search className="h-5 w-5" />
+      </button>
 
-      {open && list.length > 0 && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-slate-800 bg-slate-950 shadow-2xl">
-          {!q.trim() && (
-            <div className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">Trending searches</div>
-          )}
-          <ul className="max-h-80 overflow-y-auto py-1">
-            {list.map((s, i) => (
-              <li key={s + i}>
-                <button
-                  type="button"
-                  onMouseDown={(e) => { e.preventDefault(); go(s); }}
-                  onMouseEnter={() => setActive(i)}
-                  className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition-colors ${i === active ? 'bg-slate-900 text-white' : 'text-slate-300 hover:bg-slate-900'}`}
-                >
-                  {q.trim() ? <Search className="h-3.5 w-3.5 text-slate-500" /> : <TrendingUp className="h-3.5 w-3.5 text-indigo-400" />}
-                  <span className="truncate">{s}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {open && items.length > 0 && (
+        <ul id={listId} role="listbox" className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-md border border-gray-200 bg-white py-1 shadow-lg">
+          {items.map((s, i) => (
+            <li key={s.href} role="option" aria-selected={i === active}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => go(s.href)}
+                onMouseEnter={() => setActive(i)}
+                className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${i === active ? 'bg-gray-100' : ''}`}
+              >
+                {s.kind === 'category' ? <Tag className="h-4 w-4 shrink-0 text-gray-400" /> : <Search className="h-4 w-4 shrink-0 text-gray-400" />}
+                <span className="truncate text-ink">{s.label}</span>
+                {s.kind === 'category' && <span className="ml-auto shrink-0 text-xs text-muted">Category</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
-    </div>
+    </form>
   );
 };

@@ -7,6 +7,7 @@ import { Header } from '@/components/Header';
 import { api } from '@/lib/api';
 import { CheckCircle2, ShoppingBag, ArrowRight, Loader2, FileText, Calendar, MapPin } from 'lucide-react';
 import Link from 'next/link';
+import { imageFor } from '@/lib/product-image';
 
 interface OrderItem {
   id: string;
@@ -170,9 +171,9 @@ function ConfirmationContent() {
                     return (
                       <div key={item.id} className="flex py-3 gap-4 items-center">
                         <div className="h-12 w-12 rounded-lg bg-slate-900 border border-slate-900 overflow-hidden shrink-0 relative flex items-center justify-center">
-                          {item.productImage ? (
+                          {item ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={item.productImage} alt={item.productName} className="h-full w-full object-cover" />
+                            <img src={imageFor({ name: item.productName }, item.productImage)} alt={item.productName} className="h-full w-full object-contain bg-white" />
                           ) : (
                             <ShoppingBag className="h-5 w-5 text-slate-600" />
                           )}
