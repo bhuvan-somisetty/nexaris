@@ -27,6 +27,8 @@ export function BuyBox({ productId, slug, name, price, image, seller, stock: ini
   const [qty, setQty] = useState(1);
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState('');
+  // Dates depend on the visitor's clock, so render them only after hydration.
+  const [dates, setDates] = useState<{ standard: string; fastest: string } | null>(null);
 
   // The page is served from the catalog snapshot; refresh stock from the live API quietly.
   useEffect(() => {
@@ -62,8 +64,11 @@ export function BuyBox({ productId, slug, name, price, image, seller, stock: ini
     setTimeout(() => setNote(''), 3000);
   };
 
-  const days = deliveryDays(slug);
   const inStock = stock > 0;
+  useEffect(() => {
+    const days = deliveryDays(slug);
+    setDates({ standard: deliveryDate(days), fastest: deliveryDate(Math.max(1, days - 1)) });
+  }, [slug]);
 
   return (
     <div className="rounded-lg border border-line bg-white p-4 text-sm">
@@ -71,8 +76,8 @@ export function BuyBox({ productId, slug, name, price, image, seller, stock: ini
       <p className="mt-2 flex items-start gap-1.5 text-ink">
         <Truck className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
         <span>
-          <span className="text-link">FREE delivery</span> <span className="font-bold">{deliveryDate(days)}</span>
-          <span className="block text-xs text-muted">Or fastest delivery <span className="font-semibold text-ink">{deliveryDate(Math.max(1, days - 1))}</span>.</span>
+          <span className="text-link">FREE delivery</span> <span className="font-bold">{dates?.standard ?? 'in 2–4 days'}</span>
+          <span className="block text-xs text-muted">Or fastest delivery <span className="font-semibold text-ink">{dates?.fastest ?? 'tomorrow'}</span>.</span>
         </span>
       </p>
       <p className="mt-2 flex items-center gap-1.5 text-xs text-link">
