@@ -200,7 +200,7 @@ export function Listing({ params, basePath = '/products', heading }: { params: P
           <p className="text-sm text-ink" aria-live="polite">
             {result.total ? `${from}-${to} of ${result.total.toLocaleString('en-IN')} results` : 'No results'}
             {' for '}
-            <span className="font-bold text-[#c45500]">{title}</span>
+            <span className="font-bold text-deal">{title}</span>
           </p>
           <Suspense>
             <SortSelect basePath={basePath} />
