@@ -154,7 +154,7 @@ Enforced on the server by `JwtAuthGuard` + `RolesGuard`, with ownership checks o
 
 ## ✦ Tech Stack
 
-<img src="docs/assets/tech-stack.svg" alt="Nexaris tech stack: Next.js 15, React 19, TypeScript, Tailwind CSS 4, Lucide, Axios, NestJS 11, Prisma 6, Passport, Swagger, class-validator, Pino, PostgreSQL on Neon, Redis, BullMQ, Cloudinary, Razorpay, Sentry, Prometheus, Jest, Supertest, ESLint, Prettier, Vercel, Railway, Docker and GitHub Actions" width="100%" />
+<img src="docs/assets/tech-stack.svg" alt="Nexaris tech stack: Next.js 15, React 19, TypeScript, Tailwind CSS 4, Lucide and sharp on the frontend; NestJS 11, Prisma 6, Passport, Swagger, class-validator and Pino on the backend; PostgreSQL on Neon, Redis, BullMQ, Cloudinary, Event Emitter and Scheduler for data and jobs; Razorpay, Sentry, Prometheus, Helmet and Throttler for payments and ops; Jest, Supertest, ESLint and Prettier for quality; Vercel, Render, Docker and GitHub Actions for the platform" width="100%" />
 
 | Layer | Technology |
 | :--- | :--- |
@@ -290,6 +290,7 @@ nexaris/
 | [Incident recovery](docs/incident_recovery.md) | What to do when something breaks |
 | [Environment variables](docs/environment_variables.md) | Every setting explained |
 | [Image credits](https://nexaris-shopping.vercel.app/credits) | Sources and licences of the product photos |
+| [Tech-stack image](scripts/brand/tech-stack.mjs) | Regenerate with `node scripts/brand/tech-stack.mjs` |
 
 ## ✦ Roadmap
 
